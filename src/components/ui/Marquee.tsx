@@ -7,7 +7,7 @@ export function Marquee({ items }: MarqueeProps) {
   const repeatedItems = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="overflow-hidden border-y border-border py-3 bg-bg-2">
+    <div aria-hidden="true" className="overflow-hidden border-y border-border py-3 bg-bg-2">
       <div className="marquee-track flex">
         {repeatedItems.map((item, idx) => {
           const isRed = idx % 3 === 0;

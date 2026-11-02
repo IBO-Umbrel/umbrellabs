@@ -15,7 +15,7 @@
   --red-glow: rgba(255, 0, 51, 0.4);
   --text: #e0e0e0;
   --text-dim: #888888;
-  --text-muted: #444444;
+  --text-muted: #888888;
   --white: #ffffff;
   --border: #1a1a1a;
   --border-red: rgba(204, 0, 0, 0.2);
@@ -386,7 +386,7 @@ body {
 .nav-links {
   display: none;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(0.8rem, 2vw, 2rem);
 }
 
 @media (min-width: 768px) {
@@ -580,4 +580,27 @@ body {
 
 .terminal-body .cmt {
   color: var(--text-muted);
+}
+
+section[id], main[id] { scroll-margin-top: 88px; }
+:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 4px; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 10000; padding: 12px; background: var(--bg); color: var(--white); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.mobile-navigation { position: absolute; top: 58px; left: 0; right: 0; padding: 1rem 1.25rem; background: var(--bg-2); border-bottom: 1px solid var(--border-red); display: flex; flex-direction: column; }
+.mobile-navigation a { min-height: 44px; }
+.typing-cursor { display: inline-block; width: 0.5rem; height: 0.9rem; margin-left: 0.25rem; vertical-align: -0.1rem; background: var(--red-bright); animation: blink 1s step-end infinite; }
+.capability-label { font-size: clamp(1.6rem, 6vw, 4.5rem); }
+.contact-link:hover { border-color: var(--red-bright); }
+.terminal-body { overflow-wrap: anywhere; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Preserve the red accents while keeping small section and step labels readable. */
+.section-label, #process h3 { color: var(--red-bright); }
+input, textarea { font-size: 1rem !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .glitch::before, .glitch::after { display: none; }
 }

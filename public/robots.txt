@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://umbrellabs.dev/sitemap.xml
+Sitemap: https://umbrella.com.uz/sitemap.xml

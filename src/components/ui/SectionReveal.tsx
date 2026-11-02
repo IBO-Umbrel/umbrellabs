@@ -12,10 +12,16 @@ export function SectionReveal({ children, className = '', delay = 0, style, ...p
     const el = ref.current;
     if (!el) return;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      el.classList.add('visible');
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           el.classList.add('visible');
+          observer.disconnect();
         }
       },
       {

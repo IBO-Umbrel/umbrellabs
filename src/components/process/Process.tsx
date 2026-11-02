@@ -9,23 +9,23 @@ interface ProcessStep {
 const pipelineSteps: ProcessStep[] = [
   {
     num: '01',
-    title: 'APPLICATION',
-    desc: "Describe your idea or share what you've built. We review everything personally.",
+    title: 'DISCOVERY',
+    desc: "Share your goals, users, and existing product so we can define the problem to solve.",
   },
   {
     num: '02',
-    title: 'EVALUATION',
-    desc: 'AI-assisted analysis — market, feasibility, potential. Then our senior team takes a look.',
+    title: 'PLANNING',
+    desc: 'Agree on scope, technical requirements, priorities, and a realistic delivery plan.',
   },
   {
     num: '03',
-    title: 'ACCELERATION',
-    desc: 'Selected projects get the full Umbrella infrastructure — AI agents, engineering, design. Production speed.',
+    title: 'DEVELOPMENT',
+    desc: 'Build in stages, review working features, and refine the implementation with your feedback.',
   },
   {
     num: '04',
     title: 'LAUNCH',
-    desc: 'Deployment in days, not months. We ship production-ready products, not prototypes.',
+    desc: 'Test the agreed features, prepare deployment, and hand over the code and setup documentation.',
   },
 ];
 
@@ -36,7 +36,7 @@ export function Process() {
         <SectionReveal>
           <div className="section-label">HOW IT WORKS</div>
           <h2 className="section-title mb-8">
-            The <span className="text-primary font-bold">pipeline</span>
+            From idea to <span className="text-primary font-bold">launch</span>
           </h2>
         </SectionReveal>
 

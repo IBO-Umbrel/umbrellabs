@@ -10,27 +10,27 @@ interface DomainItem {
 const domains: DomainItem[] = [
   {
     num: '01',
-    title: 'Full Web Applications',
-    desc: 'Full-stack web application development with modern technologies.',
+    title: 'Web Applications & APIs',
+    desc: 'Responsive interfaces, backend services, and API integrations for custom web products.',
     tags: ['React', 'Next.js', 'Node.js', 'Supabase', 'TypeScript'],
   },
   {
     num: '02',
-    title: 'Telegram Automation Systems',
-    desc: 'Automated Telegram workflows for notifications, moderation, and CRM-style flows.',
+    title: 'Telegram Bots & Mini Apps',
+    desc: 'Bots and in-app interfaces for notifications, customer workflows, and connected services.',
     tags: ['Node.js', 'Telegram API', 'TypeScript'],
   },
   {
     num: '03',
-    title: 'Cross Platform Mobile Applications',
-    desc: 'A performant mobile product built for Android and iOS with shared code architecture.',
+    title: 'Mobile Applications',
+    desc: 'Android and iOS applications built with React Native and Expo, with shared application logic.',
     tags: ['React Native', 'Expo', 'Supabase'],
   },
   {
     num: '04',
-    title: 'Desktop Products',
-    desc: 'Cross-platform desktop software with Tauri, delivering native performance and seamless user experience.',
-    tags: ['Tauri', 'Cross-Platform', 'Desktop Development'],
+    title: 'Custom Software & Automation',
+    desc: 'Browser extensions, desktop tools, and software automation tailored to your workflow.',
+    tags: ['Python', 'TypeScript', 'Tauri'],
   },
 ];
 
@@ -39,10 +39,11 @@ export function Portfolio() {
     <section id="projects" className="section bg-bg">
       <div className="section-inner">
         <SectionReveal>
-          <div className="section-label">DOMAINS</div>
+          <div className="section-label">SERVICES</div>
           <h2 className="section-title mb-8">
             What we <span className="text-primary font-bold">build</span>
           </h2>
+          <p className="text-text-secondary text-sm leading-relaxed mb-8 max-w-[600px]">Software development for new products and existing systems. Explore the kinds of solutions we can help you build.</p>
         </SectionReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -6,6 +6,7 @@ const config: Config = {
     extend: {
       colors: {
         bg: 'var(--bg)',
+        'bg-2': 'var(--bg-2)',
         surface: 'var(--bg-2)',
         'bg-card': 'var(--bg-card)',
         primary: 'var(--red)',
@@ -15,6 +16,7 @@ const config: Config = {
           primary: 'var(--text)',
           secondary: 'var(--text-dim)',
           muted: 'var(--text-muted)',
+          dim: 'var(--text-dim)',
         },
         border: 'var(--border)',
       },

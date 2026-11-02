@@ -1,25 +1,6 @@
 import { SectionReveal } from '@/components/ui/SectionReveal';
 
-const tools = [
-  "vite",
-  'React',
-  'Next.js',
-  'Node.js',
-  'Supabase',
-  'JavaScript',
-  'TypeScript',
-  'Python',
-  'Java',
-  'Spring Boot',
-  'Tauri',
-  'Docker',
-  "Supabase",
-  "PostgreSQL",
-  "MongoDB",
-  "Redis",
-  "React Native",
-  "Expo",
-] as const;
+import { technologies } from '@/lib/constants';
 
 export function Technologies() {
   return (
@@ -33,7 +14,7 @@ export function Technologies() {
         </SectionReveal>
 
         <div className="flex flex-wrap gap-2 mt-8">
-          {tools.map((tool, idx) => (
+          {technologies.map((tool, idx) => (
             <SectionReveal key={tool} delay={0.02 * idx}>
               <div className="card px-4 py-2.5 font-mono text-[0.65rem] tracking-[0.04em] rounded bg-bg-card border border-border transition-colors hover:border-primary-dark">
                 <span className="text-text-muted mr-1.5">//</span>

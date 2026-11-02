@@ -28,11 +28,14 @@ export function validatePayload(payload: ContactPayload): string[] {
   if (!payload.message?.trim() || payload.message.trim().length < 10) {
     errors.push('Message must be at least 10 characters.');
   }
+  if (payload.name.length > 100 || payload.email.length > 254 || payload.projectType.length > 120 || payload.message.length > 5000) {
+    errors.push('Please keep your name under 100 characters, project type under 120, and message under 5,000.');
+  }
 
   return errors;
 }
 
-export async function sendContact(payload: ContactPayload): Promise<ContactResult> {
+export async function sendContact(payload: ContactPayload, signal?: AbortSignal): Promise<ContactResult> {
   const errors = validatePayload(payload);
   if (errors.length > 0) {
     return { success: false, errors };
@@ -42,25 +45,25 @@ export async function sendContact(payload: ContactPayload): Promise<ContactResul
   // name="contact" exists in the built HTML so Netlify registers the form.
   const form = new URLSearchParams();
   form.append('form-name', 'contact');
-  form.append('name', payload.name);
-  form.append('email', payload.email);
-  form.append('projectType', payload.projectType);
-  form.append('message', payload.message);
+  form.append('name', payload.name.trim());
+  form.append('email', payload.email.trim());
+  form.append('projectType', payload.projectType.trim());
+  form.append('message', payload.message.trim());
 
   try {
     const res = await fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: form.toString(),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
     });
 
     if (!res.ok) {
-      return { success: false, errors: ['Unable to submit the form.'] };
+      return { success: false, errors: ['Your message could not be sent. Please try again or use email or Telegram.'] };
     }
 
-    return { success: true, message: 'Inquiry received. Umbrella Labs will respond soon.' };
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (err) {
-    return { success: false, errors: ['Network error. Please try again shortly.'] };
+    return { success: true, message: 'Thank you. Your message has been submitted.' };
+  } catch {
+    return { success: false, errors: ['The connection failed or timed out. Please try again, or contact us by email or Telegram.'] };
   }
 }

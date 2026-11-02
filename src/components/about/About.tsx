@@ -8,45 +8,56 @@ interface TerminalLine {
 }
 
 const terminalLines: TerminalLine[] = [
-  { type: 'cmd', text: '$ umbrella analyze --project "AI Legal Assistant"', delay: 0 },
-  { type: 'out', text: '> Market scan complete — 340 competitors analyzed', delay: 600 },
-  { type: 'out', text: '> Unique angle identified — precedent matching engine', delay: 1200 },
-  { type: 'out', text: '> Viability: 87/100 | Revenue potential: $2.4M ARR', delay: 1800 },
-  { type: 'out', text: '> Spawning 3 specialized AI agents...', delay: 2400 },
-  { type: 'out', text: '> Agent[architect] — system design complete', delay: 3000 },
-  { type: 'out', text: '> Agent[builder] — core logic generated (47 files)', delay: 3600 },
-  { type: 'out', text: '> Agent[deployer] — production pipeline ready', delay: 4200 },
-  { type: 'cmt', text: '', delay: 4800 },
-  { type: 'cmd', text: '$ echo $STATUS', delay: 5000 },
-  { type: 'out', text: 'READY — passing to the team', delay: 5400 },
-  { type: 'cmt', text: '# From idea to production in 14 days.', delay: 5800 },
+  { type: 'cmt', text: '# Illustrative development workflow', delay: 0 },
+  { type: 'cmd', text: '$ project scope', delay: 600 },
+  { type: 'out', text: '> Define users, goals, and requirements', delay: 1200 },
+  { type: 'cmd', text: '$ project plan', delay: 1800 },
+  { type: 'out', text: '> Map interfaces, APIs, and data', delay: 2400 },
+  { type: 'cmd', text: '$ project build', delay: 3000 },
+  { type: 'out', text: '> Implement and review working features', delay: 3600 },
+  { type: 'cmd', text: '$ project verify', delay: 4200 },
+  { type: 'out', text: '> Check behavior, usability, and performance', delay: 4800 },
+  { type: 'cmt', text: '# Review together before launch', delay: 5400 },
 ];
 
 export function About() {
   const [lineCount, setLineCount] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const animatedRef = useRef(false);
+
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !animatedRef.current) {
-          animatedRef.current = true;
-          terminalLines.forEach((line, index) => {
-            setTimeout(() => {
-              setLineCount(index + 1);
-            }, line.delay);
-          });
-        }
-      },
-      { threshold: 0.3 }
-    );
-
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let started = false;
+    const showAll = () => {
+      if (!motion.matches) return;
+      timers.forEach(clearTimeout);
+      setLineCount(terminalLines.length);
+    };
+    if (!('IntersectionObserver' in window)) {
+      const timer = setTimeout(() => setLineCount(terminalLines.length), 0);
+      return () => clearTimeout(timer);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !started) {
+        started = true;
+        observer.disconnect();
+        if (motion.matches) { showAll(); return; }
+        terminalLines.forEach((line, index) => {
+          timers.push(setTimeout(() => setLineCount(index + 1), line.delay));
+        });
+      }
+    }, { threshold: 0.3 });
     observer.observe(el);
-    return () => observer.disconnect();
+    motion.addEventListener('change', showAll);
+    return () => {
+      observer.disconnect();
+      timers.forEach(clearTimeout);
+      motion.removeEventListener('change', showAll);
+    };
   }, []);
 
   return (
@@ -58,19 +69,19 @@ export function About() {
           <h2 className="section-title mb-5">
             {/* Closed lab. */}
             {/* <br /> */}
-            <span className="text-primary font-bold">Open to the right people.</span>
+            <span className="text-primary font-bold">Software built with purpose.</span>
           </h2>
           <p className="text-text-secondary text-sm leading-[1.75] mb-4 max-w-[540px]">
-            We're an Full-support development lab. We build products at every layer — from architecture to deployment. Our team works with AI agents, not against them.
+            Umbrella Labs is an independent software development brand. We build web and mobile applications, Telegram bots and mini apps, browser extensions, and custom software.
           </p>
           <p className="text-text-secondary text-sm leading-[1.75] max-w-[540px]">
-            We choose projects ourselves. If an idea has real potential, we go all in — infrastructure, engineering, AI. We're always open to strong ideas and strong people.
+            Work directly with the developer building your product, from planning through implementation and handoff. Development is human-led, with AI agents and AI-assisted tools supporting our internal planning, coding, and review workflow.
           </p>
         </SectionReveal>
 
         {/* Right Column: Simulated scrolling terminal */}
         <SectionReveal delay={0.15} className="w-full">
-          <div ref={containerRef} className="terminal min-h-[260px]">
+          <div ref={containerRef} className="terminal min-h-[260px]" aria-label="Illustrative development workflow">
             {/* Header bar */}
             <div className="terminal-bar">
               <div className="dot w-2 h-2 rounded-full bg-[#ff5f57]" />
@@ -80,13 +91,14 @@ export function About() {
                 umbrella@core:~
               </span>
             </div>
+            <p className="sr-only">Define requirements, plan the architecture, implement features, and review before launch.</p>
             {/* Body */}
-            <div className="terminal-body flex flex-col font-mono text-[0.7rem] leading-relaxed p-4">
-              {terminalLines.slice(0, lineCount).map((line, idx) => (
+            <div aria-hidden="true" className="terminal-body flex flex-col font-mono text-[0.7rem] leading-relaxed p-4">
+              {terminalLines.map((line, idx) => (
                 <div
                   key={idx}
-                  className={`${line.type} animate-[fadeIn_0.3s_ease]`}
-                  style={{ whiteSpace: line.type === 'cmt' ? 'pre' : undefined }}
+                  className={`${line.type} ${idx < lineCount ? 'animate-[fadeIn_0.3s_ease]' : 'invisible'}`}
+
                 >
                   {line.text}
                 </div>

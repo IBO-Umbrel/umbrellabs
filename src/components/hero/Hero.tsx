@@ -1,24 +1,9 @@
-import { useEffect, useState } from "react";
+import { Typewriter } from './Typewriter';
 
 export function Hero() {
-    const [typedText, setTypedText] = useState("");
-    const fullText =
-        "Full-support development lab. We build products at every layer — from architecture to deployment. Small team, fast execution, no overhead.";
-
-    useEffect(() => {
-        let index = 0;
-        const interval = setInterval(() => {
-            setTypedText((prev) => prev + fullText.charAt(index));
-            index++;
-            if (index >= fullText.length) {
-                clearInterval(interval);
-            }
-        }, 25);
-        return () => clearInterval(interval);
-    }, []);
-
     return (
         <section
+            id="home"
             className="hero"
             aria-label="Hero"
         >
@@ -52,18 +37,17 @@ export function Hero() {
                 {/* Subhead */}
                 <div className="animate-[fadeUp_0.6s_ease_0.2s_both]">
                     <p className="hero-sub">
-                        <span className="text-[#333]">// </span>FULL-SUPPORT
-                        DEVELOPMENT LAB
+                        <span aria-hidden="true" className="text-text-muted">// </span>AI-AUGMENTED DEVELOPMENT LAB
                     </p>
                 </div>
 
                 {/* Logo */}
                 <div className="animate-[fadeUp_0.8s_ease_0.4s_both]">
                     <img
-                        alt="Umbrella Software Lab logo"
+                        alt="Umbrella Labs logo"
                         width="120"
                         height="120"
-                        src="/logo.png"
+                        src="/logo-display.png"
                         style={{
                             width: "clamp(56px, 16vw, 140px)",
                             height: "auto",
@@ -75,8 +59,10 @@ export function Hero() {
                 {/* Glitch Title */}
                 <div className="animate-[fadeUp_0.8s_ease_0.6s_both] mt-2">
                     <h1 className="hero-title">
+                        <span className="sr-only">UMBRELLA</span>
                         <span
                             className="glitch"
+                            aria-hidden="true"
                             data-text="UMBRELLA"
                         >
                             UMBRELLA
@@ -99,12 +85,7 @@ export function Hero() {
 
                 {/* Console Typing Text */}
                 <div className="min-h-[50px] mt-2 mb-4">
-                    <p className="font-mono text-[0.78rem] text-text-secondary leading-relaxed max-w-[540px]">
-                        {typedText}
-                        <span className="inline-block text-primary w-2 h-4 bg-primary ml-1 animate-[blink_1s_step-end_infinite]">
-                            █
-                        </span>
-                    </p>
+                    <Typewriter />
                 </div>
 
                 {/* Action Buttons */}
