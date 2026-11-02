@@ -140,11 +140,11 @@ export function Contact() {
 
         {/* Right Column: Cyber form */}
         <SectionReveal delay={0.15} className="w-full">
+          {/* index.html registers Netlify fields outside the hydrated tree. */}
           <form
             name="contact"
             method="POST"
             action="/"
-            data-netlify="true"
             onSubmit={onSubmit}
             aria-busy={submitting}
             aria-describedby="contact-feedback"

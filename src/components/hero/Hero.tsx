@@ -48,6 +48,7 @@ export function Hero() {
                         width="120"
                         height="120"
                         src="/logo-display.png"
+                        fetchPriority="high"
                         style={{
                             width: "clamp(56px, 16vw, 140px)",
                             height: "auto",

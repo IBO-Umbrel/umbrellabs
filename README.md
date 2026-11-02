@@ -1,4 +1,8 @@
-# React + TypeScript + Vite
+# Umbrella Labs
+
+Technical SEO, production build, Netlify configuration, and Google Search Console instructions are documented in [SEO.md](./SEO.md).
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

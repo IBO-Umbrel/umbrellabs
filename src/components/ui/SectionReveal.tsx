@@ -17,6 +17,8 @@ export function SectionReveal({ children, className = '', delay = 0, style, ...p
       return;
     }
 
+    // Only hide offscreen content after JS starts; static HTML stays readable.
+    el.classList.add('reveal-pending');
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

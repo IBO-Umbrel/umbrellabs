@@ -72,7 +72,7 @@ export function About() {
             <span className="text-primary font-bold">Software built with purpose.</span>
           </h2>
           <p className="text-text-secondary text-sm leading-[1.75] mb-4 max-w-[540px]">
-            Umbrella Labs is an independent software development brand. We build web and mobile applications, Telegram bots and mini apps, browser extensions, and custom software.
+            Umbrella Labs is an independent software development brand. We provide web development, mobile apps, backend development, Telegram bots and mini apps, browser extensions, and custom software.
           </p>
           <p className="text-text-secondary text-sm leading-[1.75] max-w-[540px]">
             Work directly with the developer building your product, from planning through implementation and handoff. Development is human-led, with AI agents and AI-assisted tools supporting our internal planning, coding, and review workflow.
